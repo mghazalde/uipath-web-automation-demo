@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="TC04_Dropdown" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="TC04_Dropdown" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
@@ -95,7 +95,17 @@
               </ui:SelectItem.Target>
             </ui:SelectItem>
             <Delay Duration="00:00:01" sap2010:WorkflowViewState.IdRef="Delay_2" />
-            <ui:InjectJsScript DisplayName="Read selected value with JavaScript" InputParameter="{x:Null}" sap2010:WorkflowViewState.IdRef="InjectJsScript_1" ScriptCode="[&quot;(function(){ return document.getElementById('dropdown').value; })()&quot;]" ScriptOutput="[jsResult]">
+            <ui:InjectJsScript DisplayName="Read selected value with JavaScript" InputParameter="{x:Null}" sap2010:WorkflowViewState.IdRef="InjectJsScript_1">
+              <ui:InjectJsScript.ScriptCode>
+                <InArgument x:TypeArguments="x:String">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;(function(){ return document.getElementById('dropdown').value; })()&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_1" />
+                </InArgument>
+              </ui:InjectJsScript.ScriptCode>
+              <ui:InjectJsScript.ScriptOutput>
+                <OutArgument x:TypeArguments="x:Object">
+                  <mva:VisualBasicReference x:TypeArguments="x:Object" ExpressionText="jsResult" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_1" />
+                </OutArgument>
+              </ui:InjectJsScript.ScriptOutput>
               <ui:InjectJsScript.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;webctrl id='dropdown' tag='SELECT' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
               </ui:InjectJsScript.Target>

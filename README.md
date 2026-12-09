@@ -40,7 +40,7 @@ a summary, and fails the run if any case failed.
 | --- | --- |
 | RPA tool | UiPath Studio, Community plan (free) |
 | Activity style | Classic UI Automation activities, Visual Basic expressions |
-| Dependencies | `UiPath.UIAutomation.Activities` 25.10.44, `UiPath.System.Activities` 25.10.5 |
+| Dependencies | `UiPath.UIAutomation.Activities` 23.10.7, `UiPath.System.Activities` 23.10.5 (pinned versions that include the classic activities this project uses) |
 | Browser | Google Chrome with the UiPath extension |
 | CI | GitHub Actions on `windows-latest` with the official UiPath CLI (`UiPath.CLI.Windows`) |
 

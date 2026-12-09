@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="TC05_DynamicLoading" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="TC05_DynamicLoading" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <VisualBasic.Settings>
     <x:Null />
   </VisualBasic.Settings>
@@ -73,7 +73,7 @@
   <Sequence DisplayName="TC05 - Wait for dynamically loaded content" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="finishExists" />
-      <Variable x:TypeArguments="x:String" Name="finishText" />
+      <Variable x:TypeArguments="x:Object" Name="jsResult" />
     </Sequence.Variables>
     <ui:OpenBrowser AutomaticallyDownloadWebDriver="{x:Null}" CommunicationMethod="{x:Null}" Hidden="{x:Null}" NewSession="{x:Null}" Private="{x:Null}" UiBrowser="{x:Null}" BrowserType="Chrome" DisplayName="Open the Dynamic Loading example" sap2010:WorkflowViewState.IdRef="OpenBrowser_1" Url="https://the-internet.herokuapp.com/dynamic_loading/2">
       <ui:OpenBrowser.Body>
@@ -108,17 +108,27 @@
               <Throw DisplayName="Finish element missing" Exception="[New System.Exception(&quot;The Hello World element did not appear within 20 seconds of clicking Start.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </If.Then>
             </If>
-            <ui:GetText DisplayName="Read finish text" sap2010:WorkflowViewState.IdRef="GetText_1" Text="[finishText]">
-              <ui:GetText.Target>
+            <ui:InjectJsScript DisplayName="Read finish text" InputParameter="{x:Null}" sap2010:WorkflowViewState.IdRef="InjectJsScript_1">
+              <ui:InjectJsScript.ScriptCode>
+                <InArgument x:TypeArguments="x:String">
+                  <mva:VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;(function(){ var e=document.querySelector(&#39;finish&#39;); return e ? e.innerText : &#39;&#39;; })()&quot;" sap2010:WorkflowViewState.IdRef="VisualBasicValue`1_1" />
+                </InArgument>
+              </ui:InjectJsScript.ScriptCode>
+              <ui:InjectJsScript.ScriptOutput>
+                <OutArgument x:TypeArguments="x:Object">
+                  <mva:VisualBasicReference x:TypeArguments="x:Object" ExpressionText="jsResult" sap2010:WorkflowViewState.IdRef="VisualBasicReference`1_1" />
+                </OutArgument>
+              </ui:InjectJsScript.ScriptOutput>
+              <ui:InjectJsScript.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;webctrl id='finish' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
-              </ui:GetText.Target>
-            </ui:GetText>
-            <If Condition="[finishText.Contains(&quot;Hello World!&quot;)]" sap2010:WorkflowViewState.IdRef="If_2">
+              </ui:InjectJsScript.Target>
+            </ui:InjectJsScript>
+            <If Condition="[jsResult IsNot Nothing AndAlso jsResult.ToString().Contains(&quot;Hello World!&quot;)]" sap2010:WorkflowViewState.IdRef="If_2">
               <If.Then>
-            <ui:LogMessage DisplayName="Dynamic content verified" Level="Info" Message="[&quot;Dynamic loading finished, text: &quot; + finishText.Trim()]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
+            <ui:LogMessage DisplayName="Dynamic content verified" Level="Info" Message="[&quot;Dynamic loading finished, text: &quot; + jsResult.ToString().Trim()]" sap2010:WorkflowViewState.IdRef="LogMessage_1" />
               </If.Then>
               <If.Else>
-              <Throw DisplayName="Unexpected finish text" Exception="[New System.Exception(&quot;Expected Hello World after dynamic loading, got: &quot; + finishText.Trim())]" sap2010:WorkflowViewState.IdRef="Throw_2" />
+              <Throw DisplayName="Unexpected finish text" Exception="[New System.Exception(&quot;Expected Hello World after dynamic loading, got: &quot; + jsResult.ToString().Trim())]" sap2010:WorkflowViewState.IdRef="Throw_2" />
               </If.Else>
             </If>
           </Sequence>

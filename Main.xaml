@@ -1,0 +1,225 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>760,1600</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Main_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="UiPath web automation demo - test runner" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="failedCount" />
+    </Sequence.Variables>
+    <ui:LogMessage DisplayName="Log start" Level="Info" Message="[&quot;Starting the UiPath web automation demo: 5 test cases against the-internet.herokuapp.com&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_100" />
+    <TryCatch DisplayName="TC01 - Login with valid credentials" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Run TC01" sap2010:WorkflowViewState.IdRef="Sequence_10">
+          <ui:InvokeWorkflowFile DisplayName="Run TC01_LoginSuccess.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" WorkflowFileName="Tests\TC01_LoginSuccess.xaml" />
+          <ui:LogMessage DisplayName="Log TC01 result" Level="Info" Message="[&quot;TC01 Login with valid credentials: PASS&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_10" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="testException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Record TC01 failure" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log TC01 failure" Level="Error" Message="[&quot;TC01 Login with valid credentials: FAIL - &quot; + testException.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_11" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="TC02 - Login with an invalid password" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Run TC02" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <ui:InvokeWorkflowFile DisplayName="Run TC02_LoginInvalidPassword.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" WorkflowFileName="Tests\TC02_LoginInvalidPassword.xaml" />
+          <ui:LogMessage DisplayName="Log TC02 result" Level="Info" Message="[&quot;TC02 Login with an invalid password: PASS&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_20" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="testException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Record TC02 failure" sap2010:WorkflowViewState.IdRef="Sequence_21">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log TC02 failure" Level="Error" Message="[&quot;TC02 Login with an invalid password: FAIL - &quot; + testException.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_21" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="TC03 - Add and remove an element" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+      <TryCatch.Try>
+        <Sequence DisplayName="Run TC03" sap2010:WorkflowViewState.IdRef="Sequence_30">
+          <ui:InvokeWorkflowFile DisplayName="Run TC03_AddRemoveElements.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" WorkflowFileName="Tests\TC03_AddRemoveElements.xaml" />
+          <ui:LogMessage DisplayName="Log TC03 result" Level="Info" Message="[&quot;TC03 Add and remove an element: PASS&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_30" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="testException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Record TC03 failure" sap2010:WorkflowViewState.IdRef="Sequence_31">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_3">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log TC03 failure" Level="Error" Message="[&quot;TC03 Add and remove an element: FAIL - &quot; + testException.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_31" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="TC04 - Select a dropdown option" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+      <TryCatch.Try>
+        <Sequence DisplayName="Run TC04" sap2010:WorkflowViewState.IdRef="Sequence_40">
+          <ui:InvokeWorkflowFile DisplayName="Run TC04_Dropdown.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" WorkflowFileName="Tests\TC04_Dropdown.xaml" />
+          <ui:LogMessage DisplayName="Log TC04 result" Level="Info" Message="[&quot;TC04 Select a dropdown option: PASS&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_40" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="testException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Record TC04 failure" sap2010:WorkflowViewState.IdRef="Sequence_41">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log TC04 failure" Level="Error" Message="[&quot;TC04 Select a dropdown option: FAIL - &quot; + testException.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_41" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <TryCatch DisplayName="TC05 - Wait for dynamically loaded content" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+      <TryCatch.Try>
+        <Sequence DisplayName="Run TC05" sap2010:WorkflowViewState.IdRef="Sequence_50">
+          <ui:InvokeWorkflowFile DisplayName="Run TC05_DynamicLoading.xaml" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" WorkflowFileName="Tests\TC05_DynamicLoading.xaml" />
+          <ui:LogMessage DisplayName="Log TC05 result" Level="Info" Message="[&quot;TC05 Wait for dynamically loaded content: PASS&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_50" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="testException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Record TC05 failure" sap2010:WorkflowViewState.IdRef="Sequence_51">
+              <Assign sap2010:WorkflowViewState.IdRef="Assign_5">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log TC05 failure" Level="Error" Message="[&quot;TC05 Wait for dynamically loaded content: FAIL - &quot; + testException.Message]" sap2010:WorkflowViewState.IdRef="LogMessage_51" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log summary" Level="Info" Message="[&quot;Test run finished: &quot; + (5 - failedCount).ToString() + &quot; of 5 test cases passed, &quot; + failedCount.ToString() + &quot; failed.&quot;]" sap2010:WorkflowViewState.IdRef="LogMessage_200" />
+    <If Condition="[failedCount &gt; 0]" sap2010:WorkflowViewState.IdRef="If_100">
+      <If.Then>
+        <Throw DisplayName="Fail the run" Exception="[New System.Exception(failedCount.ToString() + &quot; test case(s) failed. See the log for details.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_100" />
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

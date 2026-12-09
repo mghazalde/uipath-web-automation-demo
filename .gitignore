@@ -1,0 +1,8 @@
+.local/
+.objects/
+.settings/
+.screenshots/
+project.lock.json
+out/
+*.nupkg
+*.tmh

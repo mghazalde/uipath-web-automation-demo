@@ -1,0 +1,31 @@
+name: UiPath pack and analyze
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pack:
+    runs-on: windows-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Install the UiPath CLI
+        run: dotnet tool install --global UiPath.CLI.Windows --version 25.10.24
+
+      - name: Pack and analyze the project
+        run: uip rpa pack . ./out --package-version "1.0.${{ github.run_number }}"
+
+      - name: Upload the compiled package
+        uses: actions/upload-artifact@v4
+        with:
+          name: uipath-web-automation-demo-package
+          path: out/*.nupkg

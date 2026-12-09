@@ -21,8 +21,11 @@ jobs:
       - name: Install the UiPath CLI
         run: dotnet tool install --global UiPath.CLI.Windows --version 25.10.24
 
-      - name: Pack and analyze the project
-        run: uip rpa pack . ./out --package-version "1.0.${{ github.run_number }}"
+      - name: Analyze the workflows (UiPath Workflow Analyzer)
+        run: uipcli package analyze .\project.json
+
+      - name: Pack the project (restores dependencies and compiles every workflow)
+        run: uipcli package pack .\project.json -o .\out
 
       - name: Upload the compiled package
         uses: actions/upload-artifact@v4
